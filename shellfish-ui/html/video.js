@@ -200,8 +200,16 @@ shRequire(["shellfish/low", __dirname + "/item.js"], (low, item) =>
 
             const item = d.get(this).item;
             const subtitlesItem = item.childNodes[0];
-            subtitlesItem.src = s;
+            // first mark track as default
             subtitlesItem.default = true;
+            // then set subtitle source
+            subtitlesItem.src = s;
+
+            // explicitly activate (for Chromium)
+            if (s)
+            {
+                subtitlesItem.track.mode = "showing";
+            }
 
             this.subtitlesChanged();
         }
